@@ -1,4 +1,3 @@
-/* style.css */
 :root {
     --bg-dark: #0a0a12;
     --primary: #ff6b81;
@@ -35,8 +34,8 @@ body { background: var(--bg-dark); color: var(--white); overflow: hidden; height
 .audio-player input[type=range] { width: 60px; accent-color: var(--primary); }
 
 /* Scenes Base */
-.scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column; z-index: 10; opacity: 1; transition: opacity 1.5s ease-in-out; }
-.content-center { text-align: center; z-index: 2; padding: 20px; max-width: 800px; }
+.scene { position: absolute; top: 0; left: 0; width: 100%; height: 100%; display: flex; justify-content: center; align-items: center; flex-direction: column; z-index: 10; opacity: 1; transition: opacity 1.5s ease-in-out; padding: 20px; }
+.content-center { text-align: center; z-index: 2; padding: 20px; max-width: 800px; width: 100%; }
 
 /* Intro */
 .terminal { font-family: monospace; font-size: 1.2rem; color: var(--primary); text-shadow: 0 0 5px var(--primary-glow); }
@@ -60,41 +59,75 @@ body { background: var(--bg-dark); color: var(--white); overflow: hidden; height
 .empty-chair.filled { background: linear-gradient(135deg, var(--primary), var(--purple)); border: none; color: white; transform: scale(1.1); box-shadow: 0 0 20px var(--primary-glow); }
 
 /* Scene 5 */
-.gallery { display: flex; gap: 15px; overflow-x: auto; padding: 20px 0; margin-bottom: 30px; max-width: 90vw; }
+.gallery { display: flex; gap: 15px; overflow-x: auto; padding: 20px 0; margin-bottom: 30px; width: 100%; -webkit-overflow-scrolling: touch; }
 .frame { min-width: 200px; height: 250px; background: rgba(255,255,255,0.05); border: 1px solid rgba(255,255,255,0.2); border-radius: 15px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
 .frame img { position: absolute; top: 0; left: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; transition: opacity 1s; }
 .frame img[src] { opacity: 1; }
 .frame span { position: absolute; z-index: 2; background: rgba(0,0,0,0.6); padding: 5px 10px; border-radius: 10px; font-size: 0.8rem; bottom: 10px; }
 
 /* Scene 6 */
-.glass-panel { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 50px; border-radius: 30px; box-shadow: var(--shadow); position: relative; }
+.glass-panel { background: var(--glass-bg); backdrop-filter: blur(20px); border: 1px solid var(--glass-border); padding: 50px; border-radius: 30px; box-shadow: var(--shadow); position: relative; width: 100%; max-width: 600px; }
 .buttons-container { display: flex; gap: 20px; justify-content: center; margin-top: 30px; position: relative; height: 60px; }
-#btn-no { position: absolute; right: 0; }
 
-/* Scene 8 */
-.glass-panel.large { width: 90%; max-width: 600px; padding: 40px; overflow-y: auto; max-height: 90vh; }
+/* Scene 8 - Date Planner */
+.glass-panel.large { max-height: 85vh; overflow-y: auto; -webkit-overflow-scrolling: touch; }
+/* Scrollbar styling for premium feel */
+.glass-panel.large::-webkit-scrollbar { width: 8px; }
+.glass-panel.large::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+.glass-panel.large::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.2); border-radius: 10px; }
+
 .form-group { margin-bottom: 20px; }
 .row { display: flex; gap: 15px; }
 input[type="date"], input[type="time"], textarea { width: 100%; padding: 15px; border-radius: 15px; border: 1px solid var(--glass-border); background: rgba(0,0,0,0.3); color: white; font-size: 1rem; margin-bottom: 15px; outline: none; }
 textarea { resize: vertical; }
-.activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 15px; margin-bottom: 25px; }
-.activity-card { padding: 15px; border-radius: 15px; border: 1px solid var(--glass-border); text-align: center; cursor: pointer; transition: 0.3s; font-size: 0.9rem; }
+.activities-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(130px, 1fr)); gap: 12px; margin-bottom: 25px; }
+.activity-card { padding: 12px; border-radius: 12px; border: 1px solid var(--glass-border); text-align: center; cursor: pointer; transition: 0.3s; font-size: 0.9rem; user-select: none; }
 .activity-card.selected { background: var(--primary); border-color: var(--primary); box-shadow: 0 0 15px var(--primary-glow); transform: scale(1.05); }
 .progress-bar { width: 100%; height: 6px; background: rgba(255,255,255,0.1); border-radius: 3px; margin: 20px 0 10px; overflow: hidden; }
 .progress { height: 100%; width: 0%; background: var(--primary); transition: width 0.3s; }
 
-/* Final Scene */
-.glow-text { font-size: 4rem; text-shadow: 0 0 30px var(--primary); margin-bottom: 20px; }
-.envelope { margin-top: 40px; width: 200px; height: 120px; background: var(--rose-gold); position: relative; cursor: pointer; transition: 0.5s; border-radius: 5px; }
-.flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 100px solid transparent; border-right: 100px solid transparent; border-top: 60px solid #d48492; transform-origin: top; transition: 0.5s; z-index: 3; }
-.letter { position: absolute; bottom: 0; left: 10px; right: 10px; background: white; color: #333; padding: 20px; border-radius: 5px; font-size: 0.9rem; transform: translateY(0); transition: 0.8s; z-index: 2; opacity: 0; box-shadow: 0 -5px 15px rgba(0,0,0,0.1); pointer-events: none; }
-.envelope.open .flap { transform: rotateX(180deg); }
-.envelope.open .letter { transform: translateY(-80px); opacity: 1; pointer-events: auto; }
-.envelope::after { content: ''; position: absolute; bottom: 0; left: 0; border-left: 100px solid #a65c66; border-right: 100px solid #a65c66; border-top: 60px solid transparent; border-bottom: 60px solid #a65c66; z-index: 4; border-radius: 0 0 5px 5px; pointer-events: none;}
+/* Final Scene & Envelope Overhaul */
+.glow-text { font-size: 4rem; text-shadow: 0 0 30px var(--primary); margin-bottom: 20px; text-align: center; }
+.envelope-wrapper { margin-top: 40px; perspective: 1000px; display: flex; justify-content: center; }
+.envelope { width: 280px; height: 160px; background: var(--rose-gold); position: relative; cursor: pointer; transition: 0.5s; border-radius: 5px; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+.flap { position: absolute; top: 0; left: 0; width: 0; height: 0; border-left: 140px solid transparent; border-right: 140px solid transparent; border-top: 85px solid #d48492; transform-origin: top; transition: 0.6s cubic-bezier(0.4, 0, 0.2, 1); z-index: 4; }
+.envelope::after { content: ''; position: absolute; bottom: 0; left: 0; border-left: 140px solid #a65c66; border-right: 140px solid #a65c66; border-top: 85px solid transparent; border-bottom: 85px solid #a65c66; z-index: 3; border-radius: 0 0 5px 5px; pointer-events: none; }
 
+/* Premium Letter Design */
+.letter { 
+    position: absolute; 
+    bottom: 5px; 
+    left: 10px; 
+    right: 10px; 
+    background: #fdfbf7; 
+    color: #333; 
+    padding: 25px 20px 60px 20px; /* Large bottom padding so text clears the pocket */
+    border-radius: 5px; 
+    font-size: 0.95rem; 
+    line-height: 1.6;
+    transform: translateY(0); 
+    transition: 0.8s cubic-bezier(0.4, 0, 0.2, 1); 
+    z-index: 2; 
+    opacity: 0; 
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1); 
+}
+.letter p { margin-bottom: 12px; }
+.signature { font-family: 'Brush Script MT', 'Comic Sans MS', cursive; font-size: 1.4rem; color: var(--primary); margin-top: 20px; }
+
+/* Open State */
+.envelope.open .flap { transform: rotateX(180deg); z-index: 1; }
+/* Translate high enough so the text padding rests perfectly above the bottom pocket */
+.envelope.open .letter { transform: translateY(-140px); opacity: 1; z-index: 5; }
+
+/* Mobile Adjustments */
 @media (max-width: 768px) {
     .glass-panel { padding: 30px 20px; }
-    .buttons-container { height: 120px; }
-    #btn-no { right: unset; bottom: 0; }
+    .glass-panel.large { padding: 25px 15px; }
     .row { flex-direction: column; }
+    .activities-grid { grid-template-columns: repeat(2, 1fr); }
+    .glow-text { font-size: 3rem; }
+    
+    /* Ensure NO button stays relative initially on mobile for tap safety */
+    .buttons-container { height: auto; min-height: 120px; align-items: center; }
+    #btn-yes, #btn-no { width: 80%; max-width: 200px; }
 }

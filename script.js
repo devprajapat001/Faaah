@@ -1,4 +1,3 @@
-/* script.js */
 document.addEventListener("DOMContentLoaded", () => {
     initParticles();
     
@@ -119,7 +118,7 @@ document.addEventListener("DOMContentLoaded", () => {
         switchScene("scene-gallery", "scene-proposal");
     });
 
-    // Sequence 6: No Button Logic
+    // Sequence 6: No Button Logic (Fixed for Mobile Boundaries)
     const btnNo = document.getElementById("btn-no");
     const btnYes = document.getElementById("btn-yes");
     const noTexts = [
@@ -132,8 +131,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
     function moveNoBtn(e) {
         if (noClicks >= noTexts.length) return;
-        const x = Math.random() * (window.innerWidth - btnNo.clientWidth - 50);
-        const y = Math.random() * (window.innerHeight - btnNo.clientHeight - 50);
+        
+        // Ensure the button stays within the actual screen width/height minus padding
+        const maxX = window.innerWidth - btnNo.clientWidth - 40;
+        const maxY = window.innerHeight - btnNo.clientHeight - 40;
+        
+        const x = Math.max(20, Math.random() * maxX);
+        const y = Math.max(20, Math.random() * maxY);
         
         btnNo.style.position = 'fixed';
         btnNo.style.left = `${x}px`;
@@ -142,7 +146,7 @@ document.addEventListener("DOMContentLoaded", () => {
         btnNo.innerText = noTexts[noClicks];
         noClicks++;
         
-        yesScale += 0.2;
+        yesScale += 0.15; // Slightly slower scaling so it doesn't overflow mobile
         btnYes.style.transform = `scale(${yesScale})`;
         
         if (noClicks === noTexts.length) {
@@ -155,7 +159,10 @@ document.addEventListener("DOMContentLoaded", () => {
     }
 
     btnNo.addEventListener("mouseover", moveNoBtn);
-    btnNo.addEventListener("touchstart", moveNoBtn, {passive: true});
+    btnNo.addEventListener("touchstart", (e) => {
+        e.preventDefault(); // Prevents accidental scrolling while chasing the button on mobile
+        moveNoBtn();
+    }, {passive: false});
 
     // Sequence 7: Yes Clicked -> Planner
     function triggerYes() {
