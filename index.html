@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Universe Where We Met ❤️</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="particle-container"></div>
+    
+    <div class="audio-player glass" id="audioPlayer">
+        <span id="audio-toggle">🎵 Play Music</span>
+        <input type="range" id="volume" min="0" max="1" step="0.1" value="0.5">
+        <audio id="bgm" loop>
+            <source src="assets/music/romantic.mp3" type="audio/mpeg">
+        </audio>
+    </div>
+
+    <section id="scene-intro" class="scene active">
+        <div class="terminal">
+            <div id="intro-text"></div>
+            <span class="cursor">_</span>
+        </div>
+    </section>
+
+    <section id="scene-galaxy" class="scene hidden">
+        <div class="content-center">
+            <h2 id="galaxy-text" class="typewriter-text"></h2>
+            <button id="begin-journey" class="btn glass hidden">Begin Journey ❤️</button>
+        </div>
+    </section>
+
+    <section id="scene-universes" class="scene hidden">
+        <div class="cards-container">
+            <div class="card glass dark">
+                <h3>Universe A</h3>
+                <p>Rain. Restaurant. One chair empty.</p>
+                <p class="fade">Dev waited. Someone never came.</p>
+            </div>
+            <div class="card glass dark">
+                <h3>Universe B</h3>
+                <p>Movie theatre. One empty ticket.</p>
+                <p class="fade">The movie was beautiful. But sharing it would've been better.</p>
+            </div>
+            <div class="card glass highlight" id="universe-c">
+                <h3>Universe C</h3>
+                <p>Golden sunset. Warm lights. Butterflies.</p>
+                <p class="fade">Someone smiled... Someone stayed... Someone said YES.</p>
+                <button class="btn primary" id="enter-universe">Enter This Universe</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-garden" class="scene hidden">
+        <div class="garden-container content-center">
+            <h2 id="garden-text" class="typewriter-text"></h2>
+            <div class="restaurant hidden" id="restaurant-view">
+                <div class="table">
+                    <div class="chair dev-chair">Dev</div>
+                    <div class="chair empty-chair" id="tannu-chair">Click Me</div>
+                </div>
+                <button class="btn glass hidden" id="next-to-gallery">Next Chapter</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-gallery" class="scene hidden">
+        <div class="content-center">
+            <h2>Future Memory Gallery</h2>
+            <p>These memories don't exist yet... Let's create them.</p>
+            <div class="gallery">
+                <div class="frame"><span>Movie Night</span><img src="assets/photos/1.jpg" alt="" onerror="this.style.display='none'"></div>
+                <div class="frame"><span>Zoo Selfie</span><img src="assets/photos/2.jpg" alt="" onerror="this.style.display='none'"></div>
+                <div class="frame"><span>Dinner Date</span><img src="assets/photos/3.jpg" alt="" onerror="this.style.display='none'"></div>
+                <div class="frame"><span>Ralamandal Sunset</span><img src="assets/photos/4.jpg" alt="" onerror="this.style.display='none'"></div>
+                <div class="frame"><span>One Day Stay</span><img src="assets/photos/5.jpg" alt="" onerror="this.style.display='none'"></div>
+            </div>
+            <button class="btn glass" id="next-to-proposal">Proceed ❤️</button>
+        </div>
+    </section>
+
+    <section id="scene-proposal" class="scene hidden">
+        <div class="glass-panel text-center">
+            <h2>Will you help me create these memories?</h2>
+            <div class="buttons-container">
+                <button id="btn-yes" class="btn primary">YES ❤️</button>
+                <button id="btn-no" class="btn secondary">NO 🙈</button>
+            </div>
+        </div>
+    </section>
+
+    <section id="scene-planner" class="scene hidden">
+        <div class="glass-panel large">
+            <h2>Design Our Perfect Date ❤️</h2>
+            <form id="date-form" action="https://api.web3forms.com/submit" method="POST">
+                <input type="hidden" name="access_key" value="YOUR_ACCESS_KEY_HERE">
+                <input type="hidden" name="subject" value="Tannu said YES! ❤️ New Date Planned">
+                <input type="hidden" name="from_name" value="The Universe Where We Met">
+                <input type="hidden" name="selectedActivities" id="hidden-activities">
+                <input type="hidden" name="timestamp" id="hidden-timestamp">
+
+                <div class="form-group row">
+                    <input type="date" name="selectedDate" required>
+                    <input type="time" name="selectedTime" required>
+                </div>
+
+                <h3>Select Activities</h3>
+                <div class="activities-grid" id="activities-grid">
+                    <div class="activity-card" data-value="One Day Stay">🏨 One Day Stay</div>
+                    <div class="activity-card" data-value="Movie">🎬 Movie</div>
+                    <div class="activity-card" data-value="Dinner Date">🍽 Dinner Date</div>
+                    <div class="activity-card" data-value="Zoo">🦁 Zoo</div>
+                    <div class="activity-card" data-value="Ralamandal">🌳 Ralamandal</div>
+                    <div class="activity-card" data-value="Casual Meet">☕ Casual Meet</div>
+                    <div class="activity-card" data-value="Surprise Me">🎁 Surprise Me</div>
+                </div>
+
+                <textarea name="message" placeholder="Anything else you'd like to add? ❤️" rows="3"></textarea>
+                
+                <button type="submit" id="submit-btn" class="btn primary w-100">Lock Our Timeline ❤️</button>
+                <div id="loading-state" class="hidden">
+                    <div class="progress-bar"><div class="progress"></div></div>
+                    <p id="loading-text">Saving memories...</p>
+                </div>
+            </form>
+        </div>
+    </section>
+
+    <section id="scene-final" class="scene hidden">
+        <div class="stars-bg"></div>
+        <div class="constellation">
+            <h1 class="glow-text">T ❤️ D</h1>
+            <p>Some stories are written on paper.<br>Ours deserves the stars.</p>
+        </div>
+        <div class="envelope" id="envelope">
+            <div class="flap"></div>
+            <div class="letter">
+                <p>Dear Tannu,</p>
+                <p>I don't know where life will take us. Movie. Dinner. Zoo. Ralamandal. Or somewhere we've never imagined.</p>
+                <p>I only know one thing. I'd rather explore every universe with you than the perfect universe without you.</p>
+                <p>Love,<br>Dev ❤️</p>
+            </div>
+        </div>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
