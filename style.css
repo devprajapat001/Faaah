@@ -130,4 +130,21 @@ textarea { resize: vertical; }
     /* Ensure NO button stays relative initially on mobile for tap safety */
     .buttons-container { height: auto; min-height: 120px; align-items: center; }
     #btn-yes, #btn-no { width: 80%; max-width: 200px; }
+
+    /* --- NEW LETTER FIXES FOR MOBILE --- */
+    .letter {
+        padding: 15px 15px 45px 15px; /* Reduced padding */
+        font-size: 0.85rem; /* Slightly smaller font */
+        max-height: 200px; /* Prevents the letter from growing infinitely */
+        overflow-y: auto; /* Allows scrolling if the message is long */
+    }
+    
+    .envelope.open .letter {
+        /* Push up less drastically on mobile so it stays on screen */
+        transform: translateY(-100px); 
+    }
+    
+    /* Optional: Style the letter scrollbar for a cleaner look */
+    .letter::-webkit-scrollbar { width: 4px; }
+    .letter::-webkit-scrollbar-thumb { background: var(--rose-gold); border-radius: 10px; }
 }
